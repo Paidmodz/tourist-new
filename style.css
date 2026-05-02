@@ -1,0 +1,545 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#eef4ff;
+color:#111827;
+overflow-x:hidden;
+line-height:1.6;
+transition:.4s;
+}
+
+/* dark mode */
+body.dark{
+background:#0f172a;
+color:white;
+}
+
+
+/* loader */
+#loader{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:white;
+z-index:9999;
+font-size:35px;
+font-weight:700;
+animation:loaderHide 2s forwards;
+}
+
+@keyframes loaderHide{
+90%{
+opacity:1;
+}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+
+
+/* navbar */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 60px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(15px);
+
+box-shadow:0 4px 20px rgba(0,0,0,.06);
+
+z-index:1000;
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+}
+
+nav{
+display:flex;
+gap:20px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+nav a{
+text-decoration:none;
+font-weight:600;
+color:#111827;
+transition:.3s;
+}
+
+nav a:hover{
+color:#2563eb;
+}
+
+
+
+/* buttons */
+
+button{
+border:none;
+cursor:pointer;
+font-weight:700;
+transition:.35s;
+}
+
+#themeToggle,
+.hero button,
+.budget-card button,
+.ai-trip-btn,
+#searchBtn{
+
+padding:14px 28px;
+border-radius:40px;
+
+background:linear-gradient(
+45deg,
+#2563eb,
+#6366f1
+);
+
+color:white;
+
+box-shadow:
+0 8px 25px rgba(37,99,235,.3);
+}
+
+button:hover{
+transform:
+translateY(-4px)
+scale(1.04);
+}
+
+
+
+/* hero */
+
+.hero{
+height:100vh;
+
+background:
+linear-gradient(
+rgba(0,0,0,.35),
+rgba(0,0,0,.35)
+),
+url(
+https://images.unsplash.com/photo-1501785888041-af3ef285b470
+);
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+padding:30px;
+}
+
+.hero-overlay{
+max-width:1000px;
+}
+
+.hero h1{
+font-size:76px;
+line-height:1.1;
+font-weight:900;
+color:white;
+margin-bottom:25px;
+}
+
+.hero p{
+font-size:24px;
+color:white;
+margin-bottom:30px;
+}
+
+.search-box{
+margin-top:30px;
+}
+
+.search-box input{
+width:420px;
+padding:18px 24px;
+border:none;
+outline:none;
+border-radius:40px;
+font-size:18px;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:18px;
+margin-top:35px;
+flex-wrap:wrap;
+}
+
+
+
+/* sections */
+
+section{
+padding:110px 70px;
+}
+
+.section-title{
+font-size:58px;
+font-weight:800;
+text-align:center;
+margin-bottom:60px;
+}
+
+
+
+/* cards */
+
+.places-grid{
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(330px,1fr)
+);
+
+gap:35px;
+}
+
+.place-card{
+background:white;
+border-radius:30px;
+overflow:hidden;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.09);
+
+transition:.5s;
+cursor:pointer;
+}
+
+.place-card:hover{
+transform:
+translateY(-10px);
+}
+
+.place-card img{
+width:100%;
+height:300px;
+object-fit:cover;
+transition:.7s;
+}
+
+.place-card:hover img{
+transform:scale(1.07);
+}
+
+.card-content{
+padding:25px;
+}
+
+.card-content h3{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.card-content p{
+margin-bottom:10px;
+}
+
+.card-content span{
+font-weight:700;
+color:#2563eb;
+}
+
+
+
+/* budget */
+
+.trip-cards{
+display:grid;
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(300px,1fr)
+);
+gap:30px;
+}
+
+.budget-card{
+background:white;
+padding:45px;
+text-align:center;
+border-radius:30px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.budget-card:hover{
+transform:translateY(-8px);
+}
+
+.budget-card h3{
+font-size:34px;
+margin-bottom:18px;
+}
+
+
+
+/* blog */
+
+.blog-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.blog-card{
+padding:45px;
+border-radius:28px;
+font-size:28px;
+font-weight:700;
+
+background:
+linear-gradient(
+135deg,
+white,
+#dbeafe
+);
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.08);
+
+transition:.4s;
+}
+
+.blog-card:hover{
+transform:translateY(-8px);
+}
+
+
+
+/* chatbot */
+
+.chatbot{
+position:fixed;
+right:35px;
+bottom:35px;
+
+background:#2563eb;
+color:white;
+
+padding:18px 28px;
+border-radius:50px;
+
+font-weight:700;
+
+box-shadow:
+0 8px 30px rgba(0,0,0,.2);
+
+z-index:999;
+}
+
+
+
+/* modal */
+
+.modal{
+display:none;
+
+position:fixed;
+inset:0;
+
+background:rgba(0,0,0,.7);
+
+z-index:5000;
+overflow:auto;
+}
+
+.modal-box{
+width:85%;
+max-width:950px;
+
+margin:50px auto;
+background:white;
+padding:40px;
+
+border-radius:35px;
+}
+
+body.dark .modal-box{
+background:#1e293b;
+}
+
+.close{
+font-size:50px;
+float:right;
+cursor:pointer;
+}
+
+.detail-image{
+width:100%;
+height:450px;
+object-fit:cover;
+border-radius:20px;
+margin:25px 0;
+}
+
+
+
+/* tabs */
+
+.tabs{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin:30px 0;
+}
+
+.tabs button{
+background:#dbeafe;
+color:#111827;
+padding:12px 20px;
+border-radius:30px;
+}
+
+#tabContent{
+padding:30px;
+border-radius:20px;
+background:#f8fafc;
+font-size:20px;
+line-height:2;
+}
+
+body.dark #tabContent{
+background:#334155;
+}
+
+
+
+/* ai result */
+
+#tripResult{
+margin-top:30px;
+padding:25px;
+border-radius:20px;
+background:#f1f5f9;
+font-size:20px;
+}
+
+body.dark #tripResult{
+background:#334155;
+}
+
+
+
+/* footer */
+
+footer{
+padding:70px 20px;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+footer h3{
+font-size:38px;
+margin-bottom:15px;
+}
+
+
+
+/* scrollbar */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#2563eb;
+border-radius:40px;
+}
+
+
+
+/* reveal */
+
+.place-card,
+.budget-card,
+.blog-card{
+animation:fadeUp .9s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+
+
+/* mobile */
+
+@media(max-width:900px){
+
+header{
+padding:20px;
+flex-direction:column;
+gap:15px;
+}
+
+.hero h1{
+font-size:46px;
+}
+
+.hero p{
+font-size:20px;
+}
+
+.search-box input{
+width:90%;
+margin-bottom:15px;
+}
+
+.section-title{
+font-size:42px;
+}
+
+section{
+padding:80px 25px;
+}
+
+.modal-box{
+width:95%;
+}
+
+}

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>India Explorer AI</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap"
+rel="stylesheet">
+
+</head>
+<body>
+
+
+
+<div id="loader">
+✈ Loading Incredible India...
+</div>
+
+
+
+<header>
+
+<div class="logo">
+🇮🇳 India Explorer AI
+</div>
+
+
+<nav>
+
+<a href="#home">
+Home
+</a>
+
+<a href="#states">
+Destinations
+</a>
+
+<a href="#budget">
+Budget Trips
+</a>
+
+<a href="#hidden">
+Hidden Gems
+</a>
+
+<a href="#blogs">
+Travel Guides
+</a>
+
+<button id="themeToggle">
+🌙
+</button>
+
+</nav>
+
+</header>
+
+
+
+
+
+<section id="home"
+class="hero">
+
+<div class="hero-overlay">
+
+<h1>
+Explore Every Beautiful Place In India
+</h1>
+
+<p>
+Search destination and get full AI budget trip plan
+</p>
+
+
+
+<div class="search-box">
+
+<input
+id="searchInput"
+type="text"
+placeholder=
+"Search Shillong, Goa, Kashmir..."
+>
+
+<button id="searchBtn">
+Explore
+</button>
+
+</div>
+
+
+
+
+<div class="hero-buttons">
+
+<button onclick="
+document
+.getElementById('budget')
+.scrollIntoView()
+">
+Budget Trips
+</button>
+
+
+<button onclick="
+document
+.getElementById('states')
+.scrollIntoView()
+">
+Adventure Tours
+</button>
+
+
+<button onclick="
+generatePlan()
+">
+Ask AI Planner
+</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+<section id="states">
+
+<h2 class="section-title">
+Top Beautiful Places In India
+</h2>
+
+
+
+<div class="places-grid">
+
+
+
+<div class="place-card"
+onclick="openPlace('Shillong')">
+
+<img
+src="https://images.unsplash.com/photo-1598091383021-15ddea10925d"
+>
+
+<div class="card-content">
+<h3>Shillong</h3>
+<p>Scotland of East</p>
+<span>₹4500</span>
+</div>
+
+</div>
+
+
+
+
+
+<div class="place-card"
+onclick="openPlace('Kashmir')">
+
+<img
+src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+>
+
+<div class="card-content">
+<h3>Kashmir</h3>
+<p>Heaven on Earth</p>
+<span>₹9000</span>
+</div>
+
+</div>
+
+
+
+
+
+<div class="place-card"
+onclick="openPlace('Goa')">
+
+<img
+src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"
+>
+
+<div class="card-content">
+<h3>Goa</h3>
+<p>Beach Paradise</p>
+<span>₹7000</span>
+</div>
+
+</div>
+
+
+
+
+
+
+<div class="place-card"
+onclick="openPlace('Darjeeling')">
+
+<img
+src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+>
+
+<div class="card-content">
+<h3>Darjeeling</h3>
+<p>Tea Hills</p>
+<span>₹5000</span>
+</div>
+
+</div>
+
+
+
+
+
+<div class="place-card"
+onclick="openPlace('Tawang')">
+
+<img
+src="https://images.unsplash.com/photo-1469474968028-56623f02e42e"
+>
+
+<div class="card-content">
+<h3>Tawang</h3>
+<p>Snow Paradise</p>
+<span>₹6500</span>
+</div>
+
+</div>
+
+
+
+
+
+<div class="place-card"
+onclick="openPlace('Kerala')">
+
+<img
+src="https://images.unsplash.com/photo-1528127269322-539801943592"
+>
+
+<div class="card-content">
+<h3>Kerala</h3>
+<p>Backwater Heaven</p>
+<span>₹8000</span>
+</div>
+
+</div>
+
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+<section id="budget">
+
+<h2 class="section-title">
+Budget Trip Plans
+</h2>
+
+
+<div class="trip-cards">
+
+<div class="budget-card">
+<h3>₹3000 Trips</h3>
+<p>Weekend Backpack Trips</p>
+
+<button onclick="
+openPlace('Shillong')
+">
+Explore
+</button>
+
+</div>
+
+
+
+<div class="budget-card">
+<h3>₹5000 Trips</h3>
+<p>Affordable Tours</p>
+
+<button onclick="
+openPlace('Darjeeling')
+">
+Explore
+</button>
+
+</div>
+
+
+
+
+<div class="budget-card">
+<h3>₹10000 Trips</h3>
+<p>Premium Budget</p>
+
+<button onclick="
+openPlace('Kashmir')
+">
+Explore
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+<section id="hidden">
+
+<h2 class="section-title">
+Hidden Gems
+</h2>
+
+<div class="places-grid">
+
+
+<div class="place-card">
+<img src=
+"https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+>
+
+<div class="card-content">
+<h3>Dzukou Valley</h3>
+</div>
+
+</div>
+
+
+
+<div class="place-card">
+<img src=
+"https://images.unsplash.com/photo-1519046904884-53103b34b206"
+>
+
+<div class="card-content">
+<h3>Mawlynnong</h3>
+</div>
+
+</div>
+
+
+
+
+<div class="place-card">
+<img src=
+"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1"
+>
+
+<div class="card-content">
+<h3>Ziro Valley</h3>
+</div>
+
+</div>
+
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+<section id="blogs">
+
+<h2 class="section-title">
+Travel Guides
+</h2>
+
+<div class="blog-grid">
+
+<div class="blog-card">
+3 Day Meghalaya Guide
+</div>
+
+<div class="blog-card">
+Cheapest Kashmir Plan
+</div>
+
+<div class="blog-card">
+Goa Backpack Guide
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+
+<div class="chatbot">
+💬 Ask Travel AI
+</div>
+
+
+
+
+
+
+
+<!-- MODAL -->
+<div id="placeModal"
+class="modal">
+
+<div class="modal-box">
+
+<span class="close"
+onclick="closeModal()">
+×
+</span>
+
+
+
+<h1 id="placeTitle">
+Destination
+</h1>
+
+
+
+<img
+id="placeImage"
+class="detail-image"
+src=""
+>
+
+
+
+
+
+<!-- WORKING TABS -->
+<div class="tabs">
+
+<button onclick="
+showTab('overview')
+">
+Overview
+</button>
+
+
+<button onclick="
+showTab('places')
+">
+Places
+</button>
+
+
+<button onclick="
+showTab('budgettab')
+">
+Budget
+</button>
+
+
+
+<button onclick="
+showTab('food')
+">
+Food
+</button>
+
+
+<button onclick="
+showTab('route')
+">
+Route
+</button>
+
+</div>
+
+
+
+
+
+<div id="tabContent">
+
+Select a tab
+
+</div>
+
+
+
+
+
+<button
+class="ai-trip-btn"
+onclick="
+generatePlan()
+">
+
+🤖 Generate AI Trip
+
+</button>
+
+
+
+<div id="tripResult">
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<footer>
+
+<h3>
+Incredible India AI Tourism
+</h3>
+
+<p>
+Discover • Plan • Travel
+</p>
+
+</footer>
+
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
